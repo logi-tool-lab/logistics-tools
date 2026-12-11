@@ -32,6 +32,10 @@ py 01_shipping_instruction\make_shipping_instructions.py 受注.csv
 
 入力列: 受注番号, 出荷日, 届け先名, 郵便番号, 住所, 商品コード, 商品名, 数量(任意: 配送業者, 備考)
 
+出力例(サンプルデータ):
+
+![出荷指示書の出力例](01_shipping_instruction/01_shipping_instruction.png)
+
 サンプル: `01_shipping_instruction/sample/`
 
 ## 02 在庫・発注点チェッカー
@@ -49,6 +53,10 @@ py 02_reorder_checker\reorder_checker.py 在庫表.csv
 - 計算ルールをExcelのシートに明記
 
 入力列: 商品コード, 商品名, 現在庫, 引当済, 入荷予定, 日平均出荷数, リードタイム日数(任意: 安全在庫日数, ロット, 仕入先)
+
+出力例(サンプルデータ。赤は「緊急」、黄色は「要発注」):
+
+![発注推奨リストの出力例](02_reorder_checker/02_reorder_list.png)
 
 サンプル: `02_reorder_checker/sample/`
 
@@ -68,6 +76,10 @@ py 03_freight_reconcile\freight_reconcile.py 出荷実績.csv 請求書.csv
 入力列:
 - 出荷実績: 伝票番号, 出荷日, 届け先名, 個数, 想定運賃
 - 請求書: 伝票番号, 個数, 請求運賃
+
+出力例(サンプルデータ。判定別の件数と差額を集計):
+
+![運賃突合サマリーの出力例](03_freight_reconcile/03_freight_result.png)
 
 サンプル: `03_freight_reconcile/sample/`
 
